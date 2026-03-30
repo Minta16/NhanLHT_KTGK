@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đèn Kéo Quân 3D - Thiện Nhân</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #b0b0b0; 
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            position: absolute;
+            top: 20px;
+            color: #fff;
+            text-align: center;
+            width: 100%;
+        }
+        .scene {
+            width: 300px;
+            height: 200px;
+            perspective: 1200px;
+        }
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: xoayTron 15s infinite linear;
+        }
+        .face {
+            position: absolute;
+            width: 300px;
+            height: 200px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            /* Canh giữa nội dung */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .face:nth-child(1) { transform: rotateY(0deg) translateZ(260px); }
+        .face:nth-child(2) { transform: rotateY(60deg) translateZ(260px); }
+        .face:nth-child(3) { transform: rotateY(120deg) translateZ(260px); }
+        .face:nth-child(4) { transform: rotateY(180deg) translateZ(260px); }
+        .face:nth-child(5) { transform: rotateY(240deg) translateZ(260px); }
+        .face:nth-child(6) { transform: rotateY(300deg) translateZ(260px); }
+
+        @keyframes xoayTron {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        /* Nút quay lại Portfolio */
+        .btn-back {
+            position: absolute;
+            bottom: 30px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Đèn Kéo Quân Kỷ Niệm</h2>
+
+    <div class="scene">
+        <div class="carousel" id="denKeoQuan">
+            <div class="face"><img src="./1.jpg" alt="Ảnh 1"></div>
+            <div class="face"><img src="./3.jpg" alt="Ảnh 2"></div>
+            <div class="face"><img src="./7.jpg" alt="Ảnh 3"></div>
+            <div class="face"><img src="./5.jpg" alt="Ảnh 4"></div>
+            <div class="face"><img src="./6.jpg" alt="Ảnh 5"></div>
+            <div class="face"><img src="./2.jpg" alt="Ảnh 6"></div>
+        </div>
+    </div>
+
+    <a href="index.html" class="btn-back">Quay lại Portfolio</a>
+
+    <script>
+        const den = document.getElementById('denKeoQuan');
+
+        den.addEventListener('mouseover', function() {
+            den.style.animationPlayState = 'paused';
+        });
+        den.addEventListener('mouseout', function() {
+            den.style.animationPlayState = 'running';
+        });
+    </script>
+</body>
+</html>
